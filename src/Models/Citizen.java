@@ -1,3 +1,5 @@
+package Models;
+
 public class Citizen {
 
 
@@ -28,7 +30,7 @@ public class Citizen {
 
     @Override
     public String toString() {
-        return "Citizen ID: " + citizenId +
+        return "Models.Citizen ID: " + citizenId +
                 ", Name: " + name +
                 ", Email: " + email;
     }

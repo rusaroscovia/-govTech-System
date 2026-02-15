@@ -1,11 +1,13 @@
+package Service;
+
 public class NationalityCertificate extends GovernmentService {
 
     public NationalityCertificate() {
-        super("NationalityCertificate", 5.0);
+        super("Service.NationalityCertificate", 5.0);
     }
 
     @Override
     public String getServiceType() {
-        return "NationalityCertificate";
+        return "Service.NationalityCertificate";
     }
 }

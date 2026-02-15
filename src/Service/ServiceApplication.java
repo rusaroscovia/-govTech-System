@@ -1,3 +1,9 @@
+package Service;
+
+import Models.Citizen;
+import Exception.ApplicationException;
+
+
 public class ServiceApplication {
 
     public static final String PENDING = "PENDING";
@@ -64,7 +70,7 @@ public class ServiceApplication {
     @Override
     public String toString() {
         return "Application ID: " + applicationId +
-                "\nCitizen: " + citizen.getName() +
+                "\nModels.Citizen: " + citizen.getName() +
                 "\nService: " + service.getServiceName() +
                 "\nStatus: " + status +
                 "\n-------------------------";

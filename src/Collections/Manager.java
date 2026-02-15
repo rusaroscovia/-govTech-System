@@ -1,8 +1,12 @@
+package Collections;
+
+import Service.ServiceApplication;
+import Exception.ApplicationException;
+
 import java.util.ArrayList;
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
-
 
 public class Manager {
 
@@ -12,10 +16,12 @@ public class Manager {
         applications = new ArrayList<>();
     }
 
+
     public void addApplication(ServiceApplication app) {
         applications.add(app);
         System.out.println("Application added successfully.");
     }
+
 
     public ServiceApplication findApplicationById(String id) {
         for (ServiceApplication app : applications) {
@@ -24,30 +30,6 @@ public class Manager {
             }
         }
         return null;
-    }
-    public void saveToFile() {
-
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter("applications.txt"))) {
-
-            for (ServiceApplication app : applications) {
-
-                writer.write("Application ID: " + app.getApplicationId());
-                writer.newLine();
-                writer.write("Citizen: " + app.getCitizen().getName());
-                writer.newLine();
-                writer.write("Service: " + app.getService().getServiceName());
-                writer.newLine();
-                writer.write("Status: " + app.getStatus());
-                writer.newLine();
-                writer.write("-----------------------------");
-                writer.newLine();
-            }
-
-            System.out.println("Applications saved to file successfully.");
-
-        } catch (IOException e) {
-            System.out.println("Error saving to file: " + e.getMessage());
-        }
     }
 
 
@@ -63,6 +45,7 @@ public class Manager {
         System.out.println("Application approved successfully.");
     }
 
+
     public void displayAllApplications() {
 
         if (applications.isEmpty()) {
@@ -72,6 +55,36 @@ public class Manager {
 
         for (ServiceApplication app : applications) {
             System.out.println(app);
+        }
+    }
+
+
+    public void saveToFile() {
+
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter("applications.txt"))) {
+
+            for (ServiceApplication app : applications) {
+
+                writer.write("Application ID: " + app.getApplicationId());
+                writer.newLine();
+
+                writer.write("Citizen Name: " + app.getCitizen().getName());
+                writer.newLine();
+
+                writer.write("Service: " + app.getService().getServiceName());
+                writer.newLine();
+
+                writer.write("Status: " + app.getStatus());
+                writer.newLine();
+
+                writer.write("-----------------------------");
+                writer.newLine();
+            }
+
+            System.out.println("Applications saved to file successfully.");
+
+        } catch (IOException e) {
+            System.out.println("Error saving to file: " + e.getMessage());
         }
     }
 }
